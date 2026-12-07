@@ -1,0 +1,254 @@
+:root {
+    --maincolour: #F3E6D5;
+    --textcolour: #6b4931;
+    --topcolour: #3d4b42;
+    --cardcolour: #3d4b42;
+    --barcolour: #3d4b42;
+}
+
+html, body {
+    background-color: var(--maincolour);
+    font-size: 1rem;
+    margin: 0px 10px;
+    color: var(--textcolour);
+    height: 100%;
+}
+
+section {
+    margin-top: 1rem;
+    z-index: 10;
+}
+
+section p {
+    font-size: 1rem;
+}
+
+#topBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    position: sticky;
+    z-index: 999;
+
+    background-color: var(--topcolour);
+    color: var(--maincolour);
+    box-shadow: -0 8px 20px rgba(0, 0, 0, 0.4);
+    
+    top: 0px;
+    left: 0px;
+    width: auto;
+    height: auto;
+    margin: 0px -20px;
+}
+
+#topBar h2 {
+    margin: 0.75rem;
+    margin-left: 1%;
+}
+
+footer {
+    background-color: var(--topcolour);
+    color: var(--maincolour);
+    width: auto;
+    height: auto;
+    margin: 0px -20px;
+    font-size: 1.2em;
+}
+
+footer a {
+    color: var(--maincolour);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.card {
+    background-color: var(--cardcolour);
+    color: var(--maincolour);
+    border-radius: 10px;
+    box-shadow: -0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+nav {
+    margin-left: auto;
+    margin-right: 1%;
+    margin-bottom: 0.5rem;
+}
+
+nav a {
+    display: inline-block;
+    margin: 0.2em;
+    text-decoration: none;
+    color: var(--maincolour);
+    transition: transform 0.3s ease-in-out;
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+}
+
+#bio {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+#bioText {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#bioText h2 {
+    margin: 20px 0;
+    border-top: 2px solid var(--textcolour);
+}
+
+#bioText p {
+    font-size: 1.25rem;
+    margin: 0.5rem 0.3rem;
+}
+
+#bioPhoto {
+    width: 50%;
+    aspect-ratio: 1/1;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+}
+
+#education {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#education h3 {
+    margin-bottom: 2px;
+}
+
+#education p {
+    margin: 10px 0px 0px 15px;
+}
+
+#skillList {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 0px 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress {
+    width: auto;
+    height: 20px;
+    background-color: var(--maincolour);
+    border: 2px solid var(--textcolour);
+    border-radius: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--barcolour);
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.head {
+    margin-bottom: 10px;
+}
+
+.project h3 {
+    margin: 1em 10px 5px 10px;
+}
+
+.project p, .project h4, .project ul {
+    margin: 2px 25px;
+    padding-bottom: 10px;
+}
+
+#projects {
+    margin-bottom: 1em;
+}
+
+hr {
+    background-color: var(--textcolour);
+    height: 2px;
+}
+
+@media (min-width: 768px) {
+    section {
+        max-width: 80%;
+        margin: 0 auto;
+    }
+
+    #topBar {
+        font-size: 1em;
+    }
+
+    #bioPhoto {
+        width: 20%;
+        margin: 0 auto;
+    }
+
+    #bio {
+        flex-direction: row;
+    }
+
+    #bioText, #bioText p {
+        font-size: 1.2em;
+        text-align: left;
+        margin-left: 0px;
+    }
+
+    #bioText h2 {
+        border: none;
+        align-self: flex-start;
+    }
+
+    #bioText {
+        flex: 0 0 auto;
+        max-width: 60%;
+        margin: 0 auto;
+    }
+
+    #education, #education h3, #education p {
+        font-size: 1.2em;
+    }
+
+    #skills, #skills h3, #skills p {
+        font-size: 1.2em;
+    }
+
+    #skillList h3 {
+        margin: 10px;
+    }
+
+    #projects, #projects h3, #projects p, #projects h4, #projects li {
+        font-size: 1.2em;
+    }
+
+    section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .card {
+        padding: 5px 5px;
+        margin-top: 30px;
+    }
+
+    section h2 {
+        font-size: 1.5em;
+    }
+}
