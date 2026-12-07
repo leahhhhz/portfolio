@@ -76,6 +76,14 @@ footer a:hover {
     transform: translateY(-4px);
 }
 
+a.card {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-decoration: none;
+    color: var(--maincolour);
+}
+
 nav {
     margin-left: auto;
     margin-right: 1%;
