@@ -7,7 +7,8 @@
         <title>Leah Mitchell</title>
     </head>
     <body>
-        <div id="topBar"> 
+        <!-- Top bar has name and navigation -->
+        <header id="topBar"> 
             <h2>Leah Mitchell</h2>
             <nav>
                 <a href="#bio">Bio</a>
@@ -15,7 +16,9 @@
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
             </nav>
-        </div>
+        </header>
+        <!-- For print layout -->
+        <main>
         <h3 id="name">Leah Mitchell</h3>
         <p id="contact">
             Email leah.mitchell174@gmail.com | <br>
@@ -23,6 +26,7 @@
             GitHub https://github.com/leahhhhz | <br>
             Phone +60 174969628 or +44 7506170108 |
         </p>
+        <!-- Bio is first section, with photo, heading, and bio text -->
         <section id="bio">
             <img src="photo.jpeg" id="bioPhoto">
             <div id="bioText">
@@ -33,6 +37,7 @@
             </div>
         </section>
         <hr>
+        <!-- Education has div for each education area -->
         <section id="education">
             <h2 class="head">Education</h2>
             <div>
@@ -56,6 +61,7 @@
             </div>
         </section>
         <hr>
+        <!-- Technical skills - skill name, followed by a progress bar (implemented in CSS) -->
         <section id="skills">
             <h2 class="head">Technical Skills</h2>
             <div id="skillList">
@@ -82,6 +88,7 @@
             </div>
         </section>
         <hr>
+        <!-- Each project is its own card, which when clicked opens a new tab with any proof/extra information -->
         <section id="projects">
             <h2 class="head">Projects</h2>
             <a class="card" href="https://youtu.be/lF6FzCyYNdM" target="_blank">
@@ -110,9 +117,11 @@
                 </div>
             </a>
         </section>
+        <!-- when clicked opens the print as pdf menu -->
         <a id="downloadBtn" href="#" onclick="window.print(); return false;">
             Download CV
         </a>
+        </main>
         <footer>
             <p>Email me: <a href="mailto:leah.mitchell174@gmail.com">leah.mitchell174@gmail.com</a> <br>
             <a href="https://linkedin.com/in/leah-mitchell-b63b72274">LinkedIn</a> <br>
