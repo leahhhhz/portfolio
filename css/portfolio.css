@@ -1,3 +1,4 @@
+/* variables for colour and spacing */
 :root {
     --maincolour: #F3E6D5;
     --textcolour: #6b4931;
@@ -14,6 +15,7 @@ html, body {
     height: 100%;
 }
 
+/* add a gap between sections and set the z-index so it is lower than the top bar */
 section {
     margin-top: 1rem;
     z-index: 10;
@@ -23,6 +25,9 @@ section p {
     font-size: 1rem;
 }
 
+/* bar stays at the top of the screen, even while scrolling
+  z-index of 999 so it is over the rest of the page
+  margin allows it to span the whole screen */
 #topBar {
     display: flex;
     flex-wrap: wrap;
@@ -46,6 +51,27 @@ section p {
     margin-left: 1%;
 }
 
+/* navigation sits on the right side of the top bar
+   individual navigation links move when hovered over */
+nav {
+    margin-left: auto;
+    margin-right: 1%;
+    margin-bottom: 0.5rem;
+}
+
+nav a {
+    display: inline-block;
+    margin: 0.2em;
+    text-decoration: none;
+    color: var(--maincolour);
+    transition: transform 0.3s ease-in-out;
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+}
+
+/* width of the whole page, no text decoration on links until hover */
 footer {
     background-color: var(--topcolour);
     color: var(--maincolour);
@@ -64,6 +90,7 @@ footer a:hover {
     text-decoration: underline;
 }
 
+/* cards move when hovered over to show interactivity */
 .card {
     background-color: var(--cardcolour);
     color: var(--maincolour);
@@ -84,24 +111,7 @@ a.card {
     color: var(--maincolour);
 }
 
-nav {
-    margin-left: auto;
-    margin-right: 1%;
-    margin-bottom: 0.5rem;
-}
-
-nav a {
-    display: inline-block;
-    margin: 0.2em;
-    text-decoration: none;
-    color: var(--maincolour);
-    transition: transform 0.3s ease-in-out;
-}
-
-nav a:hover {
-    transform: translateY(-3px);
-}
-
+/* column flex to stack photo, heading, and bio */
 #bio {
     display: flex;
     align-items: center;
@@ -126,6 +136,7 @@ nav a:hover {
     margin: 0.5rem 0.3rem;
 }
 
+/* photo cropped into a circle */
 #bioPhoto {
     width: 50%;
     aspect-ratio: 1/1;
@@ -145,10 +156,12 @@ nav a:hover {
     margin-bottom: 2px;
 }
 
+/* content under education headdings indented */
 #education p {
     margin: 10px 0px 0px 15px;
 }
 
+/* grid layout to put progression bar next to skill */
 #skillList {
     display: grid;
     grid-template-columns: 1fr 3fr;
@@ -157,6 +170,7 @@ nav a:hover {
     justify-content: center;
 }
 
+/* progression bar */
 .progress {
     width: auto;
     height: 20px;
@@ -181,6 +195,7 @@ nav a:hover {
     padding-top: 10px;
 }
 
+/* indenting information under each project */
 .project p, .project h4, .project ul {
     margin: 2px 25px;
     padding-bottom: 10px;
@@ -218,10 +233,12 @@ hr {
     transform: translateY(-4px);
 }
 
+/* added info for print */
 #contact, #name {
     display: none;
 }
 
+/* css for tablets and desktops */
 @media (min-width: 768px) {
     section {
         max-width: 80%;
@@ -237,6 +254,7 @@ hr {
         margin: 0 auto;
     }
 
+    /* bio photo placed to the left of the headder and content */
     #bio {
         flex-direction: row;
     }
@@ -293,6 +311,7 @@ hr {
     }
 }
 
+/* tablet styling - photo looks too small when using the combined laptop and tablet styling */
 @media (min-width: 768px) and (max-width: 1100px) {
     #bioPhoto {
         width: 40%;
@@ -303,11 +322,13 @@ hr {
     }
 }
 
+/* Styles for saving as PDF or printing of the web page (properly formatted cv) */
 @media print {
     @page {
         margin: 15mm;
     }
 
+    /* remove colours for more professional layout */
     html, body {
         background: #fff;
         color: #000;
@@ -315,6 +336,7 @@ hr {
         font-size: 11pt;
     }
 
+    /* hide top bar, footer, download button, and navigation */
     #topBar, footer, #downloadBtn, nav, hr {
         display: none;
     }
