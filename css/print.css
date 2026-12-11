@@ -11,7 +11,7 @@
     }
 
     /* hide top bar, footer, download button, and navigation */
-    #topBar, footer, #downloadBtn, nav, hr {
+    #topBar, #bioPhoto, footer, #downloadBtn, nav, hr {
         display: none;
     }
 
@@ -39,10 +39,6 @@
     #bioText, #bioText p, #education h3, #education p, #skillList h3, .project h3, .project p,
     .project h4, .project li, section h2 {
         color: #000;
-    }
-
-    #bioPhoto {
-        width: 90pt;
     }
 
     .progress {
