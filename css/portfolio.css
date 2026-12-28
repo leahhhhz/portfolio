@@ -5,6 +5,7 @@
     --topcolour: #3d4b42;
     --cardcolour: #3d4b42;
     --barcolour: #3d4b42;
+    --darker: #2b362f;
 }
 
 html, body {
@@ -96,11 +97,12 @@ footer a:hover {
     color: var(--maincolour);
     border-radius: 10px;
     box-shadow: -0 8px 20px rgba(0, 0, 0, 0.4);
-    transition: transform 0.3s ease-in-out;
+    transition: border-left 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
 .card:hover {
     transform: translateY(-4px);
+    border-left: 8px solid var(--darker);
 }
 
 a.card {
@@ -231,7 +233,7 @@ hr {
 
 #downloadBtn:hover {
     transform: translateY(-4px);
-    background-color: #2b362f;
+    background-color: var(--darker);
 }
 
 /* added info for print */
