@@ -12,7 +12,6 @@ html, body {
     font-size: 1rem;
     margin: 0px 10px;
     color: var(--textcolour);
-    height: 100%;
 }
 
 /* add a gap between sections and set the z-index so it is lower than the top bar */
@@ -84,6 +83,7 @@ footer {
 footer a {
     color: var(--maincolour);
     text-decoration: none;
+    padding-left: 10px;
 }
 
 footer a:hover {
@@ -226,16 +226,59 @@ hr {
     border-radius: 10px;
 
     box-shadow: -0 8px 20px rgba(0, 0, 0, 0.4);
-    transition: transform 0.3s ease-in-out;
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
 #downloadBtn:hover {
     transform: translateY(-4px);
+    background-color: #2b362f;
 }
 
 /* added info for print */
 #contact, #name {
     display: none;
+}
+
+/* animations */
+/* reading progress bar: grows from left to right as you scroll the page */
+#progressBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--maincolour);
+    transform-origin: left center;
+    transform: scaleX(0);
+    z-index: 1000; /* above the top bar (999) */
+    pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+        from { transform: scaleX(0); }
+        to   { transform: scaleX(1); }
+    }
+
+    #progressBar {
+        animation: grow-progress linear both;
+        animation-timeline: scroll(root block);
+    }
+}
+
+/* card arrow: a ↗ slides into the project title on hover */
+.card h3::before {
+    content: " \2197";
+    display: inline-block;
+    opacity: 0;
+    transform: translate(-6px, 6px);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    margin-right: 5px;
+}
+
+.card:hover h3::before {
+    opacity: 1;
+    transform: translate(0, 0);
 }
 
 /* css for tablets and desktops */
